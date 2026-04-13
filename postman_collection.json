@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Mini Pokedex - PokeAPI",
+    "_postman_id": "8f4d5e11-1111-4444-9999-123456789abc",
+    "description": "Colección de Postman para probar endpoints básicos de PokéAPI.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - Obtener Pokémon por nombre",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://pokeapi.co/api/v2/pokemon/pikachu",
+          "protocol": "https",
+          "host": ["pokeapi", "co"],
+          "path": ["api", "v2", "pokemon", "pikachu"]
+        }
+      }
+    },
+    {
+      "name": "2 - Obtener Pokémon por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://pokeapi.co/api/v2/pokemon/25",
+          "protocol": "https",
+          "host": ["pokeapi", "co"],
+          "path": ["api", "v2", "pokemon", "25"]
+        }
+      }
+    },
+    {
+      "name": "3 - Obtener lista limitada de Pokémon",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://pokeapi.co/api/v2/pokemon?limit=10&offset=0",
+          "protocol": "https",
+          "host": ["pokeapi", "co"],
+          "path": ["api", "v2", "pokemon"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4 - Obtener información de un tipo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://pokeapi.co/api/v2/type/electric",
+          "protocol": "https",
+          "host": ["pokeapi", "co"],
+          "path": ["api", "v2", "type", "electric"]
+        }
+      }
+    },
+    {
+      "name": "5 - Error intencional (recurso inexistente)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://pokeapi.co/api/v2/pokemon/pokemon-inexistente",
+          "protocol": "https",
+          "host": ["pokeapi", "co"],
+          "path": ["api", "v2", "pokemon", "pokemon-inexistente"]
+        }
+      }
+    }
+  ]
+}
+

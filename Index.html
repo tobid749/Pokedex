@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Pokédex</title>
+
+
+    <!-- conectamos con estilos -->
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+ 
+    <main class="contenedor">
+        <!-- título -->
+        <header class="encabezado">
+            <h1>Mini Pokédex</h1>
+            <p>Buscá un Pokémon usando PokéAPI</p>
+        </header>
+
+
+        <!-- formulario -->
+        <section class="busqueda">
+            <form id="formularioPokemon" class="formulario">
+                <!-- usuario ingresa nombre -->
+                <input
+                    type="text"
+                    id="inputPokemon"
+                    placeholder="Ejemplo: pikachu"
+                    autocomplete="off"
+                >
+
+
+                <!-- botón para buscar -->
+                <button type="submit">Buscar</button>
+            </form>
+
+
+            <!-- mensaje de ayuda -->
+            <p class="ayuda">
+                Escribí el nombre del Pokémon en inglés. Por ejemplo: pikachu, bulbasaur, charmander.
+            </p>
+        </section>
+
+
+        <!-- mensaje cuando está cargando -->
+        <section id="loading" class="mensaje loading oculto">
+            Cargando Pokémon...
+        </section>
+
+
+        <!-- mensaje de error -->
+        <section id="error" class="mensaje error oculto">
+           
+        </section>
+
+
+     
+        <section id="resultado" class="resultado oculto">
+            <div class="card-pokemon">
+                <!-- nombre del pokemon -->
+                <h2 id="nombrePokemon">Nombre</h2>
+
+
+                <!-- foto del pokemon -->
+                <img id="imagenPokemon" src="" alt="Imagen del Pokémon">
+
+
+                <!-- datos del pokemon -->
+                <div class="datos-pokemon">
+                    <p><strong>Tipo(s):</strong> <span id="tiposPokemon"></span></p>
+                    <p><strong>Peso:</strong> <span id="pesoPokemon"></span></p>
+                    <p><strong>Altura:</strong> <span id="alturaPokemon"></span></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- conectar javaScript -->
+    <script src="index.js"></script>
+</body>
+</html>
+
