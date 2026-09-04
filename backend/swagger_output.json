@@ -1,0 +1,302 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Pokedex API",
+    "description": "API propia desarrollada para el TP de Swagger. Actúa como proxy documentado sobre PokeAPI (búsqueda de Pokémon, listado y tipos) y agrega un CRUD propio en memoria para gestionar una lista de Pokémon favoritos.",
+    "version": "1.0.0"
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "Pokemon",
+      "description": "Consulta de Pokémon (proxy documentado sobre PokeAPI)"
+    },
+    {
+      "name": "Tipos",
+      "description": "Consulta de tipos de Pokémon (proxy sobre PokeAPI)"
+    },
+    {
+      "name": "Favoritos",
+      "description": "CRUD propio para administrar una lista de Pokémon favoritos"
+    }
+  ],
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/api/pokemon/{nombreOrId}": {
+      "get": {
+        "tags": [
+          "Pokemon"
+        ],
+        "description": "Obtiene los datos completos de un Pokémon por nombre o ID, consultando PokéAPI.",
+        "parameters": [
+          {
+            "name": "nombreOrId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Nombre (en minúsculas) o ID numérico del Pokémon. Ej: pikachu, 25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pokémon encontrado."
+          },
+          "404": {
+            "description": "El Pokémon no existe.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Error al consultar PokéAPI.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    },
+    "/api/pokemon": {
+      "get": {
+        "tags": [
+          "Pokemon"
+        ],
+        "description": "Obtiene un listado paginado de Pokémon.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Cantidad de resultados a devolver (default 20).",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Cantidad de resultados a saltear desde el inicio (default 0).",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Listado de Pokémon."
+          },
+          "500": {
+            "description": "Error al consultar PokéAPI.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    },
+    "/api/tipo/{nombre}": {
+      "get": {
+        "tags": [
+          "Tipos"
+        ],
+        "description": "Obtiene información de un tipo de Pokémon (por ejemplo qué Pokémon pertenecen a ese tipo).",
+        "parameters": [
+          {
+            "name": "nombre",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Nombre del tipo. Ej: electric, water, fire"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del tipo encontrada."
+          },
+          "404": {
+            "description": "El tipo no existe.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Error al consultar PokéAPI.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    },
+    "/api/favoritos": {
+      "get": {
+        "tags": [
+          "Favoritos"
+        ],
+        "description": "Lista todos los Pokémon marcados como favoritos.",
+        "responses": {
+          "200": {
+            "description": "Listado de favoritos."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Favoritos"
+        ],
+        "description": "Agrega un Pokémon a la lista de favoritos. Verifica contra PokéAPI que el Pokémon exista.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/NuevoFavorito"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Favorito creado.",
+            "schema": {
+              "$ref": "#/definitions/Favorito"
+            }
+          },
+          "400": {
+            "description": "Falta el nombre del Pokémon.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "404": {
+            "description": "El Pokémon no existe.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "409": {
+            "description": "El Pokémon ya está en favoritos.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/favoritos/{nombre}": {
+      "put": {
+        "tags": [
+          "Favoritos"
+        ],
+        "description": "Actualiza la nota de un favorito ya existente.",
+        "parameters": [
+          {
+            "name": "nombre",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Nombre del Pokémon favorito a modificar."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nota": {
+                  "type": "string",
+                  "example": "Mi favorito de siempre"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Favorito actualizado.",
+            "schema": {
+              "$ref": "#/definitions/Favorito"
+            }
+          },
+          "404": {
+            "description": "El favorito no existe.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Favoritos"
+        ],
+        "description": "Elimina un Pokémon de la lista de favoritos.",
+        "parameters": [
+          {
+            "name": "nombre",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Nombre del Pokémon favorito a eliminar."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Favorito eliminado."
+          },
+          "404": {
+            "description": "El favorito no existe.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Favorito": {
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "example": "pikachu"
+        },
+        "nota": {
+          "type": "string",
+          "example": "Mi Pokémon inicial"
+        },
+        "fechaAgregado": {
+          "type": "string",
+          "example": "2026-09-04T12:00:00.000Z"
+        }
+      }
+    },
+    "NuevoFavorito": {
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "example": "pikachu"
+        },
+        "nota": {
+          "type": "string",
+          "example": "Mi Pokémon inicial"
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string",
+          "example": "Descripción del error ocurrido"
+        }
+      }
+    }
+  }
+}

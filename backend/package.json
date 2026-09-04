@@ -1,0 +1,17 @@
+{
+  "name": "pokedex-api",
+  "version": "1.0.0",
+  "description": "API propia (proxy sobre PokeAPI + favoritos) para el TP de documentacion con Swagger",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "generate-docs": "node swagger.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "swagger-autogen": "^2.23.7"
+  }
+}

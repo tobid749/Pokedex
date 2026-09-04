@@ -32,3 +32,13 @@ agregamos validación del input, loading y manejo de errores para que la app no 
 Dificultades 
 lo mas dificil fue entender el json de la api y encontrar donde estaban los datos que necesitaba.
 también tuvimos que manejar el caso en que el pokemon no existe para evitar errores.
+
+---
+
+Actualización (TP Swagger)
+
+Se agregó una API propia en /backend (Node/Express) que documenta con Swagger los
+endpoints usados por esta Pokédex, más un CRUD de favoritos. El frontend ahora
+llama a esa API propia en vez de pokeapi.co directamente. Ver TP_Swagger.md para
+el detalle completo y cómo levantar el proyecto (npm install + npm start en
+/backend, doc en http://localhost:3000/api-docs).

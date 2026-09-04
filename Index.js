@@ -1,7 +1,10 @@
 
 
 // url de la API.
-const URL_BASE = "https://pokeapi.co/api/v2/pokemon/";
+// Antes se llamaba directo a la PokeAPI (https://pokeapi.co/api/v2/pokemon/).
+// Ahora se llama a nuestra propia API (backend/app.js), que hace de proxy
+// documentado con Swagger y devuelve exactamente el mismo JSON.
+const URL_BASE = "/api/pokemon/";
 
 
 // Traemos los elementos del HTML para poder modificarlos desde JS.
